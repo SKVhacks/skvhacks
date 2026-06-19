@@ -1,67 +1,51 @@
+# Hey 👋, I'm <a href="https:gadgetvishwa.vercel.app">Vishwa S.K</a> 
+### Python Full Stack Developer | IoT Engineer <img align="right" height="300" src="https://i.pinimg.com/originals/9a/5e/9e/9a5e9e545a0bd58fe3bd48a52d1a766f.gif"  />
+
+##  About Me
+-  B.E Computer & Communication Engineering 🎓
+-  Building **Full Stack Applications using React, Django & MySQL.**
+-  Love working with **ESP32, STM32, Arduino & Embedded Systems.**
+-  Always learning and building new things
 
 
-###
+## Tech Stack
+<p>
+<img src="https://skillicons.dev/icons?i=html,css,js,react,tailwind,vite,bootstrap,mui,python,django,flask,mysql,postgresql,figma,git,cloudflare,redis,photoshop,supabase,postman&theme=light" />
+</p>
 
-<h1 align="left">Hey I'm Vishwa S.K </h1>
+### Embedded & IoT
+<p>
+<img src="https://img.shields.io/badge/ESP-E7352C?style=for-the-badge&logo=espressif&logoColor=white" />
+<img src="https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white" />
+<img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white" />
+<img src="https://img.shields.io/badge/EasyEDA-1765F6?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/Fritzing-EA5B0C?style=for-the-badge&logoColor=white" />
+</p>
 
-###
+## 📈 GitHub Stats
 
-<p align="left"> Front-end Developer & IOT Project Maker from India</p>
+  ![Hareesh's GitHub stats](https://github-readme-stats.vercel.app/api?username=skvhacks&theme=dark&show_icons=true&&hide=issues,contribs)
+  ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=skvhacks&theme=dark&layout=compact)
 
-<img align="right" height="300" src="https://i.pinimg.com/originals/9a/5e/9e/9a5e9e545a0bd58fe3bd48a52d1a766f.gif"  />
-
-<h2 align="left">About me</h2>
-
-###
-
-<p align="left">✨ Creating bugs since 2020<br>👯I’m looking to collaborate on Arduino, STM32<br>🎲 Hobby: Always Electronic, Music.</p>
-
-###
-
-<h2 align="left">I code with ❣️</h2>
-
-###
-
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" height="40" alt="arduino logo"  />
-  <img width="22" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="html5 logo"  />
-  <img width="22" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo"  />
-  <img width="22" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="javascript logo"  />
-  <img width="22" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" height="40" alt="raspberrypi logo"  />
-  <img width="22" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="40" alt="css3 logo"  />
-</div>
-
-###
-
-
-###
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=SKVhacks&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false&order=1" height="150" alt="stats graph" /> <br>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=SKVhacks&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false&order=2" height="150" alt="languages graph"  />
-</div>
-
-###
-
-<h2 align="center">Contact Me Through</h2>
-
-###
-
-<div align="right">
-
-  <a href="https://www.linkedin.com/in/s-vishwa" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/linkedin/default.svg" width="52" height="40" alt="linkedin logo"  />
-  </a>
-  <a href="https://www.t.me/Gadget_Vishwa" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/telegram/default.svg" width="52" height="40" alt="linkedin logo"  />
-  </a>
   
- 
-</div>
-
-###
+<p align="left">
+  <h3>How to reach me :</h3>
+    <a href="https://www.instagram.com/gadget_vishwa" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
+  </a>
+  <a href="https://linkedin.com/in/s-vishwa" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://gadgetvishwa.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
+  <a href="https://t.me/Gadget_Vishwa" target="_blank">
+    <img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" />
+  </a>
+</p>
+<br>
+<p align="center">
+  <i>"Building user-focused products with real-world automation and analytics."</i>
+</p>
+<br>
+<p align="end"> <img src="https://komarev.com/ghpvc/?username=skvhacks&label=Profile%20views&color=0e75b6&style=flat" alt="hak863" /> </p>
