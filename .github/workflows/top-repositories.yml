@@ -1,0 +1,99 @@
+
+name: Update Top Starred Repositories
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Every Monday
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/top-repositories.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update README
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            const username = context.repo.owner;
+
+            const repos = await github.paginate(
+              github.rest.repos.listForUser, {
+                username,
+                per_page: 100,
+                type: 'owner'
+              }
+            );
+
+            const topRepos = repos
+              .filter(repo => !repo.fork && !repo.archived)
+              .sort((a, b) =>
+                b.stargazers_count - a.stargazers_count
+              )
+              .slice(0, 3);
+
+            const cards = topRepos.map(repo => `
+            <td width="33%" valign="top">
+              <h3>
+                <a href="${repo.html_url}">
+                  ${repo.name}
+                </a>
+              </h3>
+              <p>${repo.description || 'No description available.'}</p>
+              <p>
+                ⭐ ${repo.stargazers_count}
+                &nbsp; 🍴 ${repo.forks_count}
+              </p>
+              <p>
+                <code>${repo.language || 'Other'}</code>
+              </p>
+            </td>
+            `).join('');
+
+            const content = `
+            <table>
+              <tr>
+                ${cards}
+              </tr>
+            </table>
+            `;
+
+            const file = 'README.md';
+            let readme = fs.readFileSync(file, 'utf8');
+
+            const start = '<!-- TOP-REPOS:START -->';
+            const end = '<!-- TOP-REPOS:END -->';
+
+            if (!readme.includes(start) || !readme.includes(end)) {
+              throw new Error('README markers not found');
+            }
+
+            readme = readme.replace(
+              new RegExp(`${start}[\\s\\S]*?${end}`),
+              `${start}\n${content}\n${end}`
+            );
+
+            fs.writeFileSync(file, readme);
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || (
+            git commit -m "Update top starred repositories"
+            git push
+          )
