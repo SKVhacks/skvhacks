@@ -3,7 +3,7 @@ name: Update Top Starred Repositories
 
 on:
   schedule:
-    - cron: "0 0 * * 1" # Every Monday at midnight UTC
+    - cron: "0 0 * * 1"
 
   workflow_dispatch:
 
@@ -24,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Top 3 Repositories
+      - name: Generate Top 3 Repository Cards
         uses: actions/github-script@v7
         with:
           script: |
@@ -32,7 +32,7 @@ jobs:
 
             const username = context.repo.owner;
 
-            // Fetch all public repositories
+            // Fetch public repositories
             const repos = await github.paginate(
               github.rest.repos.listForUser,
               {
@@ -42,7 +42,7 @@ jobs:
               }
             );
 
-            // Find the top 3 repositories
+            // Sort by stars and select top 3
             const topRepos = repos
               .filter(repo => !repo.fork && !repo.archived)
               .sort((a, b) =>
@@ -50,7 +50,17 @@ jobs:
               )
               .slice(0, 3);
 
-            // Fetch GitHub Social Preview images
+            // Escape HTML to prevent broken markup
+            const escapeHTML = value =>
+              String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+              })[char]);
+
+            // Fetch actual GitHub Social Preview images
             const reposWithImages = await Promise.all(
               topRepos.map(async repo => {
                 try {
@@ -75,7 +85,7 @@ jobs:
 
                 } catch (error) {
                   core.warning(
-                    `Could not fetch preview for ${repo.full_name}: ${error.message}`
+                    `Preview unavailable for ${repo.full_name}: ${error.message}`
                   );
 
                   return {
@@ -86,94 +96,51 @@ jobs:
               })
             );
 
-            // Escape HTML content
-            const escapeHTML = value =>
-              String(value).replace(/[&<>"']/g, char => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-              })[char]);
-
-            // Generate repository cards
+            // Generate cards with compact HTML
             const cards = reposWithImages.map(repo => {
+
               const image = repo.socialPreview
-                ? `
-                  <a href="${repo.html_url}">
-                    <img
-                      src="${escapeHTML(repo.socialPreview)}"
-                      alt="${escapeHTML(repo.name)} Social Preview"
-                      width="100%"
-                    />
-                  </a>
-                `
+                ? `<a href="${escapeHTML(repo.html_url)}"><img src="${escapeHTML(repo.socialPreview)}" alt="${escapeHTML(repo.name)} Social Preview" width="100%" /></a>`
                 : '';
 
-              return `
-                <td width="33%" valign="top">
-                  ${image}
-                  <h3>
-                    <a href="${repo.html_url}">
-                      ${escapeHTML(repo.name)}
-                    </a>
-                  </h3>
-                  <p>
-                    ${escapeHTML(
-                      repo.description || 'No description available.'
-                    )}
-                  </p>
-                  <p>
-                    ⭐ ${repo.stargazers_count}
-                    &nbsp; 🍴 ${repo.forks_count}
-                  </p>
-                  <p>
-                    <code>${escapeHTML(repo.language || 'Other')}</code>
-                  </p>
-                </td>
-              `;
+              return `<td width="33%" valign="top">${image}<h3><a href="${escapeHTML(repo.html_url)}">${escapeHTML(repo.name)}</a></h3><p>${escapeHTML(repo.description || 'No description available.')}</p><p>⭐ ${repo.stargazers_count} &nbsp; 🍴 ${repo.forks_count}</p><p><code>${escapeHTML(repo.language || 'Other')}</code></p></td>`;
+
             }).join('');
 
-            const content = `
-            <table>
-              <tr>
-                ${cards}
-              </tr>
-            </table>
-            `;
+            // No indentation or multiline HTML
+            const content = `<table><tr>${cards}</tr></table>`;
 
-            // Update README
+            // Read README
             const file = 'README.md';
             let readme = fs.readFileSync(file, 'utf8');
 
             const start = '<!-- TOP-REPOS:START -->';
             const end = '<!-- TOP-REPOS:END -->';
 
-            if (!readme.includes(start) || !readme.includes(end)) {
-              throw new Error(
-                'README markers not found. Check your README.md.'
-              );
-            }
-
             const startIndex = readme.indexOf(start);
             const endIndex = readme.indexOf(end);
 
-            if (endIndex < startIndex) {
-              throw new Error('README markers are in the wrong order.');
+            if (startIndex === -1 || endIndex === -1) {
+              throw new Error('README markers not found.');
             }
 
+            if (endIndex < startIndex) {
+              throw new Error('README markers are incorrectly ordered.');
+            }
+
+            // Replace existing repository cards
             readme =
               readme.substring(0, startIndex + start.length) +
-              '\n' + content + '\n' +
+              '\n' +
+              content +
+              '\n' +
               readme.substring(endIndex);
 
             fs.writeFileSync(file, readme);
 
-            core.info(
-              `Updated README with ${topRepos.length} repositories.`
-            );
+            core.info(`Successfully generated ${topRepos.length} repository cards.`);
 
-      - name: Commit and Push Changes
+      - name: Commit and Push README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
