@@ -81,10 +81,6 @@
   </tr>
 </table>
 
-<!-- TOP-REPOS:END -->
-
-  ![Hareesh's GitHub stats](https://github-readme-stats.vercel.app/api?username=skvhacks&theme=dark&show_icons=true&&hide=issues,contribs)
-  ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=skvhacks&theme=dark&layout=compact)
 
   
 <p align="left">
