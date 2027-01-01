@@ -24,64 +24,8 @@
 
 ## 📈 GitHub Stats
 
-
 <!-- TOP-REPOS:START -->
-
-<table>
-  <tr>
-    
-<td width="33%" valign="top">
-  <h3>
-    <a href="https://github.com/SKVhacks/revanced-yt-tv">
-      revanced-yt-tv
-    </a>
-  </h3>
-  <p>No description available.</p>
-  <p>
-    ⭐ 4
-    &nbsp; 🍴 0
-  </p>
-  <p>
-    <code>JavaScript</code>
-  </p>
-</td>
-
-<td width="33%" valign="top">
-  <h3>
-    <a href="https://github.com/SKVhacks/Local-Tune">
-      Local-Tune
-    </a>
-  </h3>
-  <p>No description available.</p>
-  <p>
-    ⭐ 2
-    &nbsp; 🍴 0
-  </p>
-  <p>
-    <code>Kotlin</code>
-  </p>
-</td>
-
-<td width="33%" valign="top">
-  <h3>
-    <a href="https://github.com/SKVhacks/ESP8266-with-Neo-6M-GPS">
-      ESP8266-with-Neo-6M-GPS
-    </a>
-  </h3>
-  <p>Arduino IOT Cloud Platform Based GPS Tracker using Wi-Fi.</p>
-  <p>
-    ⭐ 1
-    &nbsp; 🍴 0
-  </p>
-  <p>
-    <code>C++</code>
-  </p>
-</td>
-
-  </tr>
-</table>
-
-
+<!-- TOP-REPOS:END -->
   
 <p align="left">
   <h3>How to reach me :</h3>
