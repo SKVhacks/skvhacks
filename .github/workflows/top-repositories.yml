@@ -3,8 +3,10 @@ name: Update Top Starred Repositories
 
 on:
   schedule:
-    - cron: "0 0 * * 1" # Every Monday
+    - cron: "0 0 * * 1" # Every Monday at midnight UTC
+
   workflow_dispatch:
+
   push:
     branches:
       - main
@@ -22,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Update README
+      - name: Generate Top 3 Repositories
         uses: actions/github-script@v7
         with:
           script: |
@@ -30,14 +32,17 @@ jobs:
 
             const username = context.repo.owner;
 
+            // Fetch all public repositories
             const repos = await github.paginate(
-              github.rest.repos.listForUser, {
+              github.rest.repos.listForUser,
+              {
                 username,
                 per_page: 100,
                 type: 'owner'
               }
             );
 
+            // Find the top 3 repositories
             const topRepos = repos
               .filter(repo => !repo.fork && !repo.archived)
               .sort((a, b) =>
@@ -45,23 +50,89 @@ jobs:
               )
               .slice(0, 3);
 
-            const cards = topRepos.map(repo => `
-            <td width="33%" valign="top">
-              <h3>
-                <a href="${repo.html_url}">
-                  ${repo.name}
-                </a>
-              </h3>
-              <p>${repo.description || 'No description available.'}</p>
-              <p>
-                ⭐ ${repo.stargazers_count}
-                &nbsp; 🍴 ${repo.forks_count}
-              </p>
-              <p>
-                <code>${repo.language || 'Other'}</code>
-              </p>
-            </td>
-            `).join('');
+            // Fetch GitHub Social Preview images
+            const reposWithImages = await Promise.all(
+              topRepos.map(async repo => {
+                try {
+                  const [owner, name] = repo.full_name.split('/');
+
+                  const result = await github.graphql(`
+                    query($owner: String!, $name: String!) {
+                      repository(owner: $owner, name: $name) {
+                        openGraphImageUrl
+                      }
+                    }
+                  `, {
+                    owner,
+                    name
+                  });
+
+                  return {
+                    ...repo,
+                    socialPreview:
+                      result.repository?.openGraphImageUrl || null
+                  };
+
+                } catch (error) {
+                  core.warning(
+                    `Could not fetch preview for ${repo.full_name}: ${error.message}`
+                  );
+
+                  return {
+                    ...repo,
+                    socialPreview: null
+                  };
+                }
+              })
+            );
+
+            // Escape HTML content
+            const escapeHTML = value =>
+              String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+              })[char]);
+
+            // Generate repository cards
+            const cards = reposWithImages.map(repo => {
+              const image = repo.socialPreview
+                ? `
+                  <a href="${repo.html_url}">
+                    <img
+                      src="${escapeHTML(repo.socialPreview)}"
+                      alt="${escapeHTML(repo.name)} Social Preview"
+                      width="100%"
+                    />
+                  </a>
+                `
+                : '';
+
+              return `
+                <td width="33%" valign="top">
+                  ${image}
+                  <h3>
+                    <a href="${repo.html_url}">
+                      ${escapeHTML(repo.name)}
+                    </a>
+                  </h3>
+                  <p>
+                    ${escapeHTML(
+                      repo.description || 'No description available.'
+                    )}
+                  </p>
+                  <p>
+                    ⭐ ${repo.stargazers_count}
+                    &nbsp; 🍴 ${repo.forks_count}
+                  </p>
+                  <p>
+                    <code>${escapeHTML(repo.language || 'Other')}</code>
+                  </p>
+                </td>
+              `;
+            }).join('');
 
             const content = `
             <table>
@@ -71,6 +142,7 @@ jobs:
             </table>
             `;
 
+            // Update README
             const file = 'README.md';
             let readme = fs.readFileSync(file, 'utf8');
 
@@ -78,22 +150,39 @@ jobs:
             const end = '<!-- TOP-REPOS:END -->';
 
             if (!readme.includes(start) || !readme.includes(end)) {
-              throw new Error('README markers not found');
+              throw new Error(
+                'README markers not found. Check your README.md.'
+              );
             }
 
-            readme = readme.replace(
-              new RegExp(`${start}[\\s\\S]*?${end}`),
-              `${start}\n${content}\n${end}`
-            );
+            const startIndex = readme.indexOf(start);
+            const endIndex = readme.indexOf(end);
+
+            if (endIndex < startIndex) {
+              throw new Error('README markers are in the wrong order.');
+            }
+
+            readme =
+              readme.substring(0, startIndex + start.length) +
+              '\n' + content + '\n' +
+              readme.substring(endIndex);
 
             fs.writeFileSync(file, readme);
 
-      - name: Commit changes
+            core.info(
+              `Updated README with ${topRepos.length} repositories.`
+            );
+
+      - name: Commit and Push Changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add README.md
-          git diff --cached --quiet || (
+
+          if git diff --cached --quiet; then
+            echo "README is already up to date."
+          else
             git commit -m "Update top starred repositories"
             git push
-          )
+          fi
